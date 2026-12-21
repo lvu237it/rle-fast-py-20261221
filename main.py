@@ -3,8 +3,8 @@ import os
 
 _IN = "/input"
 _OUT = "/output"
-_SMALL = [str(i) for i in range(256)]
-_TBL = {chr(c): [chr(c) + s for s in _SMALL[:33]] for c in range(97, 123)}
+_SMALL = tuple(str(i) for i in range(1025))
+_TBL = {chr(c): tuple(chr(c) + s for s in _SMALL[:33]) for c in range(97, 123)}
 
 
 def encode(s: str) -> str:
@@ -27,9 +27,12 @@ def encode(s: str) -> str:
         cnt = _len(_list(g))
         if cnt < 33:
             append(tbl[k][cnt])
+        elif cnt <= 1024:
+            append(k)
+            append(small[cnt])
         else:
             append(k)
-            append(small[cnt] if cnt < 256 else _str(cnt))
+            append(_str(cnt))
 
     return "".join(out)
 
